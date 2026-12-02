@@ -1,0 +1,18 @@
+{
+  "result_images": 3,
+  "image_bytes_match_originals": true,
+  "imagegen_and_nano_prompts_identical": true,
+  "html_prompt_text_matches_source": true,
+  "claude_prompt_matches_actual_first_request": true,
+  "claude_input_images_match_actual_request_hashes": true,
+  "claude_export_receipt_matches_image": true,
+  "offline_local_resource_links_valid": true,
+  "external_resource_dependencies": 0,
+  "old_experiment_images_modified_or_deleted": 0,
+  "new_generation_calls": 0,
+  "presentation_revision": 2,
+  "original_images_references_and_full_prompts_unchanged": true,
+  "drawing_excerpt_is_verbatim": true,
+  "full_execution_prompt_collapsed_by_default": true,
+  "conversational_provenance_language_removed": true
+}

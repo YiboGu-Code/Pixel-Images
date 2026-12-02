@@ -1,0 +1,22 @@
+像素图三种方法对比
+
+完整解压 ZIP 后打开 index.html，可离线浏览图片和提示词。
+
+images/
+三张结果图片：Codex ImageGen、Nano Banana 2、Claude Code。
+
+prompts/
+codex-imagegen.txt / nano-banana-2.txt：两种方法共用的英文提示词。
+claude-code-drawing-excerpt.txt：绘图要求，从完整执行提示词中节选。
+claude-code.txt：运行时使用的完整执行提示词，含 MCP 操作、迭代和预算设置。
+claude-code-initial-user-message.txt：首次输入记录，包含日期提示、图像标签与执行提示词。
+
+references/
+原图、PDF 风格示例，以及 Claude Code 使用的原图预览和坐标定位图。
+
+Claude Code 的控制模型为 Qwen4-Max，绘图工具为 MCP。
+Codex ImageGen 的底层模型版本未披露。
+图片保留原始尺寸与颜色。页面仅展示已有结果，不作为技术验收结论。
+
+manifest.json：文件清单与校验值。
+validation.json：内容一致性及离线链接检查。

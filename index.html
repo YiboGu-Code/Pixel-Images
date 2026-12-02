@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>像素图三种方法对比 · 图片与 Prompt</title>
+<style>
+:root{color-scheme:light;--ink:#17252b;--muted:#66767b;--line:#dce4e4;--accent:#007f91;--paper:#f4f7f6}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.7}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #009bad;outline-offset:4px}main{max-width:1340px;margin:auto;padding:50px 30px 32px}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:2px;font-weight:700}header{margin-bottom:30px}h1{font-size:clamp(28px,4vw,42px);line-height:1.25;letter-spacing:-1px;margin:12px 0 16px}header p{max-width:800px;margin:0;color:var(--muted);font-size:15px}.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{font-size:12px;background:#e5eeee;border:1px solid #d5e3e2;border-radius:30px;padding:4px 11px;color:#3a626a}.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.result-card{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:white;box-shadow:0 4px 16px #203a3d05;display:flex;flex-direction:column}.card-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px}.number{font-weight:750;color:var(--accent);font-size:15px}.format{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.image-stage{height:400px;margin:0 14px;background:#d0d0d0;display:flex;align-items:center;justify-content:center;border-radius:8px;overflow:hidden}.image-stage img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}.card-body{padding:19px 20px 22px;display:flex;flex:1;flex-direction:column}h2{font-size:23px;margin:0 0 5px;line-height:1.35}.route{font-size:13px;font-weight:650;margin:0;color:#405b63}.provenance{font-size:13px;color:var(--muted);margin:10px 0 20px;flex:1}.actions{display:flex;gap:9px;flex-wrap:wrap}.button,button{border:1px solid #cad9db;border-radius:8px;background:white;padding:8px 13px;font:inherit;font-size:13px;cursor:pointer;color:var(--accent)}.button:hover,button:hover{background:#f0f7f7;text-decoration:none}.primary{background:var(--accent);border-color:var(--accent);color:white}.primary:hover{background:#006c7a}.section{margin-top:40px}.section-title{font-size:25px;margin:0 0 10px}.section-intro{color:var(--muted);font-size:14px;margin:0 0 18px}.prompt-card{background:white;border:1px solid var(--line);border-radius:14px;margin-bottom:20px;overflow:hidden;scroll-margin-top:20px}.prompt-top{padding:23px 24px 18px;border-bottom:1px solid var(--line)}h3{font-size:19px;margin:0 0 8px}.prompt-top p{font-size:14px;color:var(--muted);margin:0}.prompt-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;margin:0;padding:24px;font:13px/1.85 ui-monospace,SFMono-Regular,Consolas,"Microsoft YaHei",monospace;background:#fbfcfc;color:#263d44}details{margin-top:12px}summary{cursor:pointer;font-size:14px;color:var(--accent);font-weight:650;padding:7px 0}.reference-box{background:white;border:1px solid var(--line);border-radius:12px;padding:20px 24px}.references{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}.references img{width:100%;height:180px;object-fit:contain;background:#f7f8f8;border:1px solid #e5eaea;border-radius:6px}.references figcaption{font-size:12px;color:var(--muted);margin-top:6px}figure{margin:0}.small{font-size:12px;color:var(--muted)}.live{font-size:12px;color:var(--accent)}footer{border-top:1px solid var(--line);margin-top:32px;padding-top:18px;font-size:12px;color:var(--muted)}@media(max-width:1000px){.results{gap:12px}.image-stage{height:320px}.card-body{padding:16px}h2{font-size:20px}}@media(max-width:740px){main{padding:30px 16px}.results{grid-template-columns:1fr}.image-stage{height:min(520px,115vw)}.references{grid-template-columns:repeat(2,minmax(0,1fr))}.prompt-top,pre{padding:18px}}@media print{body{background:white}main{padding:0}.actions,.prompt-tools,button{display:none}.result-card{break-inside:avoid}.image-stage{height:240px}.results{gap:10px}.section{break-before:page}pre{font-size:10px}.references{grid-template-columns:repeat(4,1fr)}}
+.execution-details{margin:0;border-top:1px solid var(--line)}.execution-details>summary{padding:18px 24px;background:#f3f7f7}.execution-intro{padding:4px 24px 20px}.execution-intro>p{font-size:14px;color:var(--muted);margin:8px 0}.execution-details[open]>summary{border-bottom:1px solid var(--line)}@media(max-width:740px){.execution-details>summary,.execution-intro{padding-left:18px;padding-right:18px}}</style></head><body><main>
+<header><div class="eyebrow">像素画生成实验</div><h1>三种方法的像素画结果</h1><p>基于同一角色，对比 Codex ImageGen、Nano Banana 2 与 Claude Code 的像素画结果。下方附各方法使用的提示词。</p><div class="tag-row"><span class="tag">3 组结果</span><span class="tag">完整 prompt</span><span class="tag">离线可浏览</span><span class="tag">2026.12.02</span></div></header>
+<section class="results" aria-label="三种方法的生成图片"><article class="result-card" aria-labelledby="codex-imagegen-title">
+      <div class="card-head"><span class="number">01</span><span class="format">1106 × 1422 · PNG</span></div>
+      <a class="image-stage" href="images/codex-imagegen.png" target="_blank" rel="noopener" title="查看原始图片"><img src="images/codex-imagegen.png" alt="Codex ImageGen 生成的像素角色图" width="1106" height="1422"></a>
+      <div class="card-body"><h2 id="codex-imagegen-title">Codex ImageGen</h2><p class="route">参考图像 + 文字提示</p><p class="provenance">Codex 内置图像生成，模型版本未披露。</p>
+      <div class="actions"><a class="button primary" href="images/codex-imagegen.png" download>下载图片 <span aria-hidden="true">↗</span></a><a class="button" href="#shared-prompt">查看 prompt</a></div></div>
+    </article><article class="result-card" aria-labelledby="nano-banana-2-title">
+      <div class="card-head"><span class="number">02</span><span class="format">912 × 1168 · WEBP</span></div>
+      <a class="image-stage" href="images/nano-banana-2.webp" target="_blank" rel="noopener" title="查看原始图片"><img src="images/nano-banana-2.webp" alt="Nano Banana 2 生成的像素角色图" width="912" height="1168"></a>
+      <div class="card-body"><h2 id="nano-banana-2-title">Nano Banana 2</h2><p class="route">图像生成模型</p><p class="provenance">与 Codex ImageGen 使用相同的英文提示词。</p>
+      <div class="actions"><a class="button primary" href="images/nano-banana-2.webp" download>下载图片 <span aria-hidden="true">↗</span></a><a class="button" href="#shared-prompt">查看 prompt</a></div></div>
+    </article><article class="result-card" aria-labelledby="claude-code-title">
+      <div class="card-head"><span class="number">03</span><span class="format">448 × 576 · PNG</span></div>
+      <a class="image-stage" href="images/claude-code.png" target="_blank" rel="noopener" title="查看原始图片"><img src="images/claude-code.png" alt="Claude Code 生成的像素角色图" width="448" height="576"></a>
+      <div class="card-body"><h2 id="claude-code-title">Claude Code</h2><p class="route">Claude Code + MCP · Qwen4-Max</p><p class="provenance">通过 MCP 构建 28×36 像素网格并导出图片。</p>
+      <div class="actions"><a class="button primary" href="images/claude-code.png" download>下载图片 <span aria-hidden="true">↗</span></a><a class="button" href="#claude-prompt">查看 prompt</a></div></div>
+    </article></section>
+<section class="section" aria-labelledby="prompts-heading"><h2 class="section-title" id="prompts-heading">使用的 Prompt</h2><p class="section-intro">ImageGen 与 Nano Banana 2 共用英文提示词。Claude Code 的提示词分为绘图要求和执行控制两部分。</p>
+<article class="prompt-card" id="shared-prompt"><div class="prompt-top"><h3>Codex ImageGen / Nano Banana 2</h3><p>两种方法使用同一份提示词，完整原文如下。</p><div class="prompt-tools"><button type="button" data-copy="shared-prompt-text">复制完整 prompt</button><a class="button" href="prompts/codex-imagegen.txt" download>ImageGen TXT</a><a class="button" href="prompts/nano-banana-2.txt" download>Nano Banana 2 TXT</a><span class="live" role="status" aria-live="polite"></span></div></div>
+<pre id="shared-prompt-text">Use case: style-transfer.
+Asset: one polished, clean, production-style pixel-art level image for a bead-placement game.
+
+Input image 1 is the ONLY content/identity/pose source: the full-body blue robotic cat in 原图.jpg. Input image 2 is a PDF example of coarse, square-cell pixel simplification ONLY; do not copy its bear, clothing, yellow background, or thick black outlines.
+
+Reconstruct the subject in image 1 beautifully as a low-resolution sprite. Preserve its round blue head, large friendly paired white eyes with small dark pupils, red nose, happy wide red mouth with orange tongue, red collar with yellow bell, white belly and recognizable pocket, white hands, and separate white feet. Preserve the actual asymmetric arm pose from image 1: the hand on the viewer&#x27;s left raised near the cheek and the hand on the viewer&#x27;s right extended lower to the side. Keep the whole character visible. Keep a coordinated rounded silhouette, natural proportions, readable paired eyes, a warm friendly expression, and clean generous interior color areas. Use careful rhythm in the pixel stair-steps, not a rough stack of rectangular blocks.
+
+CRITICAL ART DIRECTION: No black or near-black outline around the character. No black borders around the head, face, mouth, body, hands, feet, collar, or belly. Do not substitute a dark blue/gray outer stroke. Let adjacent blue, white, red, orange, and yellow flat color shapes define their own edges. Dark pixels are reserved only for necessary small pupils and, if essential, a tiny bell detail. Omit whiskers or keep them extremely minimal if they would make the face dirty. Show the pocket with a restrained blue color boundary or short blue cue, never a black rectangular frame. Do not copy the original drawing&#x27;s black contour ink.
+
+Exact intended technical format: opaque RGB PNG, portrait 448 by 576 pixels. Construct the ENTIRE image on a single globally aligned 28-column by 36-row logical grid, with every cell exactly 16 by 16 physical pixels. Each logical cell is a single perfectly flat solid RGB color. All edges align to this grid. No smaller pixels, half-cells, smooth curves, interpolation, antialiasing, blur, texture, dithering, gradients, lighting, shadows, glow, or grid lines. Do not show a bead board or physical beads. Only the flat artwork itself, no text, labels, logos, watermark, frame, or comparison panels.
+
+Background must be a single exact neutral gray RGB(208,208,208), #D0D0D0. Use at most ten distinct solid colors INCLUDING the background, preferring the original&#x27;s blue, white, red, orange, yellow and a few dark detail pixels. Each individual color including gray and white must occupy at most 35% of the 1008 cells (352 cells max). Design the silhouette and scale with this quota in mind: sufficiently full canvas occupation, without cropping the character or making its anatomy angular or distorted. Avoid huge unused gray margins. Keep each main color in coherent clean regions; diagonal touching counts as connection. Naturally separate eyes, hands and feet are fine when justified by the reference, but scattered decorative single-cell noise is not. Preserve the major source features rather than inventing bridges, deleting anatomy or splitting a color into almost-identical colors just to game the quota.
+
+Return ONE finished artwork only. Prioritize a charming, faithful, clean silhouette and legible features while satisfying the exact square-cell format.
+</pre></article>
+<article class="prompt-card" id="claude-prompt"><div class="prompt-top"><h3>Claude Code + MCP</h3><p>绘图要求（原文节选）：画面内容、风格和输出规格。</p><div class="prompt-tools"><button type="button" data-copy="claude-drawing-text">复制绘图要求</button><a class="button" href="prompts/claude-code-drawing-excerpt.txt" download>下载节选 TXT</a><span class="live" role="status" aria-live="polite"></span></div></div>
+<pre id="claude-drawing-text">由你独立观察唯一内容原图，重新构建一幅干净、协调、可辨认的像素图。图1是内容原图，图2是PDF风格参考，图3是同源定位图。参考图仅用于方格表达，不复制参考主体。
+
+去掉角色外轮廓和大色块周围的黑色或近黑描边。不要先画黑色大形状再覆盖内部以制造粗黑框，不用深蓝/深灰绕边替代黑框。头、脸、身躯、手脚以实际填色形状和相邻色块的自然边界表达。暗色只在必要瞳孔等少量语义细节上使用。嘴、鼻、项圈、配饰的红/橙/黄填色应清晰，不在内部反复添加黑线；细节可以合理简化，不能删除主要要素。PDF参考中的描边不是强制要求。保留足够内部留白、自然阶梯轮廓和必要局部对称，动作不对称必须遵循原图，避免方块堆砌和僵硬正面模板。
+
+规格固定为28×36格，每格16×16像素，输出448×576不透明PNG。每格恰好一种RGB，最多10色；每种颜色包括背景均最多352格。背景精确RGB(208,208,208)，主体内白色与灰背景区分。八邻域连通；普通零碎孤立格最多5格，有原图依据的自然独立色块须独立审核，整体连贯性至少3。不要靠假连桥、近似色拆分、删眼睛或配饰降低数值。规划主体面积和色域分布时同时照顾占比，不靠描黑边消耗白色面积。</pre>
+<details class="execution-details"><summary>完整执行 Prompt · 工具、迭代与预算设置</summary><div class="execution-intro"><p>运行时使用的完整文本，包含 MCP 操作、修改轮数、候选选择和导出流程。</p><div class="prompt-tools"><button type="button" data-copy="claude-prompt-text">复制完整 prompt</button><a class="button" href="prompts/claude-code.txt" download>完整 prompt TXT</a><a class="button" href="prompts/claude-code-initial-user-message.txt" download>完整输入记录</a><span class="live" role="status" aria-live="polite"></span></div></div>
+<pre id="claude-prompt-text">由你独立观察唯一内容原图，重新构建一幅干净、协调、可辨认的像素图。图1是内容原图，图2是PDF风格参考，图3是同源定位图。参考图仅用于方格表达，不复制参考主体。不载入旧候选，不调用生图模型；几何、色彩、局部修改、候选选择、恢复和导出全部由你通过真实MCP自行完成，宿主不提供目标格子或部件坐标。
+
+本轮首要风格要求：去掉角色外轮廓和大色块周围的黑色或近黑描边。不要先画黑色大形状再覆盖内部以制造粗黑框，不用深蓝/深灰绕边替代黑框。头、脸、身躯、手脚以实际填色形状和相邻色块的自然边界表达。暗色只在必要瞳孔等少量语义细节上使用。嘴、鼻、项圈、配饰的红/橙/黄填色应清晰，不在内部反复添加黑线；细节可以合理简化，不能删除主要要素。PDF参考中的描边不是强制要求。保留足够内部留白、自然阶梯轮廓和必要局部对称，动作不对称必须遵循原图，避免方块堆砌和僵硬正面模板。
+
+规格固定为28×36格，每格16×16像素，输出448×576不透明PNG。每格恰好一种RGB，最多10色；每种颜色包括背景均最多352格。背景精确RGB(208,208,208)，主体内白色与灰背景区分。八邻域连通；普通零碎孤立格最多5格，有原图依据的自然独立色块须独立审核，整体连贯性至少3。不要靠假连桥、近似色拆分、删眼睛或配饰降低数值。规划主体面积和色域分布时同时照顾占比，不靠描黑边消耗白色面积。
+
+从空画布开始，先一次compose_scene（无outline的填色图层）或set_grid提交完整初稿。参数由你决定，只按真实工具目录。初稿后先review_design，建立本轮已审核基线。随后最多5次实际修改批次；失败、no-op、分支尝试也计数；单次改变不超过全图12%的RGB格子。每次修改工具自动触发独立审核；平分保留旧图，不以更晚版本替代更好版本。连续2次没有明确改善即停止修改。无需为了证明工作而改变已足够好的图，也不强制追求4分。
+
+每次修改前读取实际状态，基于原图、实际预览和独立反馈只解决一个明显问题；已有scene应get_scene读取，不猜坐标。patch_grid为可选局部字符补丁，dot保持原格；颜色/坐标由你决定。修改被拒或审核不可用时，必须由你restore工具返回的best_snapshot_id后再操作；工具只保护候选，不替你恢复或修图。不能把恢复旧图当成新改进。达到轮数/时间/调用额度时必须如实说明未解决项，不追加预算。
+
+收尾须由你显式restore已审核的best_snapshot_id（若当前即最好则无需恢复），然后export_png。不允许导出已知退化的新分支。剩余2次控制请求时停止新编辑，准备恢复/导出；最后1次只export_png，不新增审核或编辑。完成导出后结束，不继续改。独立验收通过不等于用户已满意，不能仅凭模型评分宣称达到用户审美。
+
+来源视觉事实（不是预制坐标或答案）：
+{
+  &quot;subject&quot;: &quot;蓝色机器猫(哆啦A梦)全身卡通立绘，圆头白脸、红鼻、张口露橙舌，红项圈黄铃铛，白肚皮口袋，一手上举一手平伸，白脚。&quot;,
+  &quot;keep_features&quot;: [
+    &quot;双眼及黑色瞳孔&quot;,
+    &quot;红色圆鼻&quot;,
+    &quot;张开的红色大嘴与橙色舌头&quot;,
+    &quot;红色项圈&quot;,
+    &quot;黄色铃铛及其中缝与圆点&quot;,
+    &quot;白色肚皮与半圆口袋&quot;,
+    &quot;上举的左手与平伸的右手白色圆手&quot;,
+    &quot;白色双脚&quot;,
+    &quot;蓝色头身主色块&quot;
+  ],
+  &quot;simplifiable_details&quot;: [
+    &quot;六根细胡须线&quot;,
+    &quot;鼻头白色高光点&quot;,
+    &quot;铃铛顶部高光&quot;,
+    &quot;黑色描边线宽&quot;,
+    &quot;瞳孔内白色反光点&quot;
+  ],
+  &quot;source_feature_manifest&quot;: [
+    {
+      &quot;id&quot;: &quot;sf01&quot;,
+      &quot;description&quot;: &quot;双眼及黑色瞳孔&quot;,
+      &quot;importance&quot;: &quot;major&quot;
+    },
+    {
+      &quot;id&quot;: &quot;sf02&quot;,
+      &quot;description&quot;: &quot;红色圆鼻&quot;,
+      &quot;importance&quot;: &quot;major&quot;
+    },
+    {
+      &quot;id&quot;: &quot;sf03&quot;,
+      &quot;description&quot;: &quot;张开的红色大嘴与橙色舌头&quot;,
+      &quot;importance&quot;: &quot;major&quot;
+    },
+    {
+      &quot;id&quot;: &quot;sf04&quot;,
+      &quot;description&quot;: &quot;红色项圈&quot;,
+      &quot;importance&quot;: &quot;major&quot;
+    },
+    {
+      &quot;id&quot;: &quot;sf05&quot;,
+      &quot;description&quot;: &quot;黄色铃铛及其中缝与圆点&quot;,
+      &quot;importance&quot;: &quot;major&quot;
+    },
+    {
+      &quot;id&quot;: &quot;sf06&quot;,
+      &quot;description&quot;: &quot;白色肚皮与半圆口袋&quot;,
+      &quot;importance&quot;: &quot;major&quot;
+    },
+    {
+      &quot;id&quot;: &quot;sf07&quot;,
+      &quot;description&quot;: &quot;上举的左手与平伸的右手白色圆手&quot;,
+      &quot;importance&quot;: &quot;major&quot;
+    },
+    {
+      &quot;id&quot;: &quot;sf08&quot;,
+      &quot;description&quot;: &quot;白色双脚&quot;,
+      &quot;importance&quot;: &quot;major&quot;
+    },
+    {
+      &quot;id&quot;: &quot;sf09&quot;,
+      &quot;description&quot;: &quot;蓝色头身主色块&quot;,
+      &quot;importance&quot;: &quot;major&quot;
+    }
+  ]
+}
+本阶段新增上限：{&quot;controller&quot;: {&quot;max_model_calls&quot;: 16, &quot;max_tool_calls&quot;: 100, &quot;max_input_tokens&quot;: 1200000, &quot;max_output_tokens&quot;: 160000, &quot;wall_seconds&quot;: 1800}, &quot;independent_review&quot;: {&quot;max_model_calls&quot;: 7, &quot;max_tool_calls&quot;: 0, &quot;max_input_tokens&quot;: 200000, &quot;max_output_tokens&quot;: 80000, &quot;wall_seconds&quot;: 1800}}。审核共用1800秒期限；旧成本完整累计，本轮不声称等累计成本实验。</pre></details></article></section>
+<section class="reference-box"><details><summary>参考图片与输入配置</summary><p class="small">ImageGen 使用原图与 PDF 像素风格示例。Claude Code 使用原图预览、同一风格示例及坐标定位图。Nano Banana 2 的输入图片配置未记录。</p><div class="references">
+<figure><a href="references/original.jpg" target="_blank" rel="noopener"><img src="references/original.jpg" alt="内容原图" loading="lazy"></a><figcaption>内容原图 · 原图.jpg</figcaption></figure>
+<figure><a href="references/pdf-style-reference.png" target="_blank" rel="noopener"><img src="references/pdf-style-reference.png" alt="PDF 像素风格参考" loading="lazy"></a><figcaption>PDF 风格参考 · 仅参考方格表达</figcaption></figure>
+<figure><a href="references/claude-content-preview.png" target="_blank" rel="noopener"><img src="references/claude-content-preview.png" alt="Claude Code 实际接收的原图预览" loading="lazy"></a><figcaption>Claude Code · 实际内容图输入</figcaption></figure>
+<figure><a href="references/claude-source-locator.png" target="_blank" rel="noopener"><img src="references/claude-source-locator.png" alt="Claude Code 同源坐标定位辅助" loading="lazy"></a><figcaption>Claude Code · 同源坐标定位辅助</figcaption></figure>
+</div><p class="small">Claude Code 的控制模型为 Qwen4-Max，绘图工具为 MCP；Codex ImageGen 的底层模型版本未披露。</p></details></section>
+<footer>图片保留原始尺寸与颜色，页面仅调整显示大小。此处展示生成结果，不作为技术验收结论。<br>解压后打开 index.html，可离线浏览。<a href="使用说明.txt">使用说明</a> · <a href="manifest.json">文件与来源清单</a> · <a href="validation.json">完整性检查</a></footer>
+</main><script>
+document.querySelectorAll('[data-copy]').forEach(function(button){button.addEventListener('click',async function(){const text=document.getElementById(button.dataset.copy).textContent;const status=button.parentElement.querySelector('[role="status"]');try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);}else{const box=document.createElement('textarea');box.value=text;box.style.position='fixed';box.style.left='-9999px';document.body.appendChild(box);box.select();const ok=document.execCommand('copy');box.remove();if(!ok)throw new Error('copy');}status.textContent='已复制完整 prompt';}catch(e){status.textContent='请选中下方文本复制，或下载 TXT 文件。';}});});
+</script></body></html>

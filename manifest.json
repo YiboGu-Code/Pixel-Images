@@ -1,0 +1,152 @@
+{
+  "title": "像素图三种方法对比",
+  "date": "2026-12-02",
+  "scope": [
+    "Codex ImageGen",
+    "Nano Banana 2",
+    "Claude Code"
+  ],
+  "generation_calls_during_packaging": 0,
+  "images_modified_during_packaging": false,
+  "methods": [
+    {
+      "id": "codex-imagegen",
+      "label": "Codex ImageGen",
+      "image": "images/codex-imagegen.png",
+      "width": 1106,
+      "height": 1422,
+      "format": "PNG",
+      "sha256": "caf6df5439d34d74ac728ed994af9c9e3b8c143a6eeee5ba2e40e5b25466a5ef",
+      "route": "参考图像 + 文字提示",
+      "note": "Codex 内置图像生成，模型版本未披露。",
+      "prompt_anchor": "shared-prompt"
+    },
+    {
+      "id": "nano-banana-2",
+      "label": "Nano Banana 2",
+      "image": "images/nano-banana-2.webp",
+      "width": 912,
+      "height": 1168,
+      "format": "WEBP",
+      "sha256": "21e1f868636744940aaf79e7786e904b5a0c7fd1a5a0379c1f037317cde02021",
+      "route": "图像生成模型",
+      "note": "与 Codex ImageGen 使用相同的英文提示词。",
+      "prompt_anchor": "shared-prompt"
+    },
+    {
+      "id": "claude-code",
+      "label": "Claude Code",
+      "image": "images/claude-code.png",
+      "width": 448,
+      "height": 576,
+      "format": "PNG",
+      "sha256": "66c2770d8b41902e591c4da42a4577f0f8497905a2c81308795602bc78b2a01b",
+      "route": "Claude Code + MCP · Qwen4-Max",
+      "note": "通过 MCP 构建 28×36 像素网格并导出图片。",
+      "prompt_anchor": "claude-prompt"
+    }
+  ],
+  "prompts": {
+    "codex-imagegen": {
+      "path": "prompts/codex-imagegen.txt",
+      "verification": "Exact copy of the recorded prompt used for the built-in image_gen call."
+    },
+    "nano-banana-2": {
+      "path": "prompts/nano-banana-2.txt",
+      "verification": "Same complete English prompt as Codex ImageGen.",
+      "input_image_list": "Not recorded."
+    },
+    "claude-code": {
+      "path": "prompts/claude-code.txt",
+      "verification": "Matches frozen job.prompt, input audit and first actual controller request.",
+      "initial_user_message": "prompts/claude-code-initial-user-message.txt",
+      "inputs_in_order": [
+        "references/claude-content-preview.png",
+        "references/pdf-style-reference.png",
+        "references/claude-source-locator.png"
+      ],
+      "model": "qwen4-max",
+      "display_excerpt": "prompts/claude-code-drawing-excerpt.txt",
+      "display_note": "Verbatim drawing-related excerpts; the full execution prompt remains available unchanged."
+    }
+  },
+  "reference_images": {
+    "references/original.jpg": "Root 原图.jpg, content and pose source for ImageGen; source of the Claude preview.",
+    "references/pdf-style-reference.png": "Pixel-art style example extracted from 需求说明.pdf; used by ImageGen and Claude Code.",
+    "references/claude-content-preview.png": "The exact content-source preview supplied to Claude Code.",
+    "references/claude-source-locator.png": "The exact source-coordinate aid supplied to Claude Code; not a generated result."
+  },
+  "files": [
+    {
+      "path": "images/claude-code.png",
+      "bytes": 2810,
+      "sha256": "66c2770d8b41902e591c4da42a4577f0f8497905a2c81308795602bc78b2a01b"
+    },
+    {
+      "path": "images/codex-imagegen.png",
+      "bytes": 1131812,
+      "sha256": "caf6df5439d34d74ac728ed994af9c9e3b8c143a6eeee5ba2e40e5b25466a5ef"
+    },
+    {
+      "path": "images/nano-banana-2.webp",
+      "bytes": 46194,
+      "sha256": "21e1f868636744940aaf79e7786e904b5a0c7fd1a5a0379c1f037317cde02021"
+    },
+    {
+      "path": "index.html",
+      "bytes": 23526,
+      "sha256": "289c3366b6998bdb4222d65e985fd6abe4e6afcb2bccd32c9232947148fcab33"
+    },
+    {
+      "path": "prompts/claude-code-drawing-excerpt.txt",
+      "bytes": 1400,
+      "sha256": "2f848e312ced3e21f464cb8fd0697f14fc0dcef8417848230d1db87af93e1ed7"
+    },
+    {
+      "path": "prompts/claude-code-initial-user-message.txt",
+      "bytes": 6116,
+      "sha256": "1b9ee6d8e082b5f35db934722056cf12e63f43d3eb467e3bd3aad55013de49d7"
+    },
+    {
+      "path": "prompts/claude-code.txt",
+      "bytes": 5285,
+      "sha256": "c093d43dcb1c81e32f0304b149d03c88df562c87cd89afe5dde304ac3fbbb260"
+    },
+    {
+      "path": "prompts/codex-imagegen.txt",
+      "bytes": 3443,
+      "sha256": "82c086712509f31e47562518358028fab3b185357f4a227288db349159af6c26"
+    },
+    {
+      "path": "prompts/nano-banana-2.txt",
+      "bytes": 3443,
+      "sha256": "82c086712509f31e47562518358028fab3b185357f4a227288db349159af6c26"
+    },
+    {
+      "path": "references/claude-content-preview.png",
+      "bytes": 363793,
+      "sha256": "8c419db9796652be69e682353c8fcb1257bc4cbbbf1e4cebd87030c8de16f3fb"
+    },
+    {
+      "path": "references/claude-source-locator.png",
+      "bytes": 223453,
+      "sha256": "b3ab2ac48fd0964759432fce5fb5b6381ea9c995a639a01ed0fc6e214b13bee3"
+    },
+    {
+      "path": "references/original.jpg",
+      "bytes": 864931,
+      "sha256": "e9e4629aa56e420ca858025b1d707e6480c2341a70edd84611b2280b1aa25c5d"
+    },
+    {
+      "path": "references/pdf-style-reference.png",
+      "bytes": 33148,
+      "sha256": "eda0e370a7f59dfc3349e11d80599f24ad95a054ec474720a3e81fb8e863773d"
+    },
+    {
+      "path": "使用说明.txt",
+      "bytes": 997,
+      "sha256": "3633ff1daf473df54c8dacdfd41a1e621e7a56421181a8e7166814cb62ad7a59"
+    }
+  ],
+  "presentation_revision": 2
+}
